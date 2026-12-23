@@ -226,7 +226,7 @@
 
           <div class="footer-bottom">
             <span>&copy; 2026 主动脉夹层科普与预警平台 · 《Web技术应用》课程设计作品</span>
-            <span>纯原生 HTML5 / CSS3 / ES6 · 制作人：<strong style="color:#FFFFFF;">JerryLi</strong></span>
+            <span>制作人：<strong style="color:#FFFFFF;">李卓渝</strong>（学号：2025130011 · 2025级数据科学与大数据技术1班）</span>
           </div>
         </div>
       </footer>
