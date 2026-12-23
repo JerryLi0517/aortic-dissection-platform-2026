@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>风险自测与反馈 — 主动脉夹层科普与预警平台</title>
+  <meta name="description" content="主动脉健康风险分级自测工具与带实时表单验证的科普反馈留言板。">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="contact">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- 子页横幅页头 -->
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="index.html">首页</a>
+          <span>/</span>
+          <span>风险自测与反馈</span>
+        </nav>
+        <h1>主动脉健康风险自测与科普反馈</h1>
+        <p>结合循证流行病学危险因素快速评估个人主动脉健康风险，并欢迎您就科普内容与未来“先心病专区”建言献策。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 核心交互 5：风险自测工具 + 反馈表单 ==================== -->
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-2" style="align-items:start;">
+          <!-- 左栏：主动脉健康风险自测工具 -->
+          <div class="card">
+            <span class="section-eyebrow alert">核心交互工具 · 风险分级评估</span>
+            <h2 class="card-title" style="font-size:1.35rem;margin-bottom:6px;">主动脉健康风险自测清单</h2>
+            <p class="card-text" style="margin-bottom:18px;">
+              请根据自身或家人的实际情况勾选以下 7 项评估条目，点击“生成评估提示”即可获得分层行动建议。
+            </p>
+
+            <form id="risk-assessment-form">
+              <div class="risk-list">
+                <label class="risk-option critical-item">
+                  <input type="checkbox" name="riskItem" value="10" data-critical="true">
+                  <div>
+                    <strong style="color:var(--color-alert-dark);display:block;font-size:0.94rem;">1. 当前是否突发剧烈胸背部“撕裂样 / 刀割样”疼痛？</strong>
+                    <span class="card-text" style="font-size:0.8rem;">或伴突发晕厥、双上肢脉搏/血压明显不对称、突发单侧肢体无力（急症红灯项）。</span>
+                  </div>
+                </label>
+
+                <label class="risk-option">
+                  <input type="checkbox" name="riskItem" value="3">
+                  <div>
+                    <strong style="display:block;font-size:0.94rem;">2. 是否有长期高血压病史（尤其控制不佳或经常漏服降压药）？</strong>
+                    <span class="card-text" style="font-size:0.8rem;">高血压见于约 80% 的主动脉夹层患者，是首要可控危险因素。</span>
+                  </div>
+                </label>
+
+                <label class="risk-option">
+                  <input type="checkbox" name="riskItem" value="3">
+                  <div>
+                    <strong style="display:block;font-size:0.94rem;">3. 本人或直系亲属是否有马凡综合征、Loeys-Dietz 等遗传结缔组织病或二叶式主动脉瓣？</strong>
+                    <span class="card-text" style="font-size:0.8rem;">此类人群主动脉中膜先天脆弱，40 岁以下亦可发病。</span>
+                  </div>
+                </label>
+
+                <label class="risk-option">
+                  <input type="checkbox" name="riskItem" value="3">
+                  <div>
+                    <strong style="display:block;font-size:0.94rem;">4. 既往是否检出胸主动脉瘤、主动脉根部扩张或有心脏大血管手术史？</strong>
+                    <span class="card-text" style="font-size:0.8rem;">管径扩张会显著增加管壁张力与内膜撕裂概率。</span>
+                  </div>
+                </label>
+
+                <label class="risk-option">
+                  <input type="checkbox" name="riskItem" value="2">
+                  <div>
+                    <strong style="display:block;font-size:0.94rem;">5. 是否长期吸烟或合并明确动脉粥样硬化？</strong>
+                    <span class="card-text" style="font-size:0.8rem;">烟草毒素加速动脉壁弹性纤维退化与斑块溃疡形成。</span>
+                  </div>
+                </label>
+
+                <label class="risk-option">
+                  <input type="checkbox" name="riskItem" value="1">
+                  <div>
+                    <strong style="display:block;font-size:0.94rem;">6. 年龄是否超过 60 岁（尤其男性）？</strong>
+                    <span class="card-text" style="font-size:0.8rem;">60–70 岁为急性主动脉夹层流行病学高发年龄段。</span>
+                  </div>
+                </label>
+
+                <label class="risk-option">
+                  <input type="checkbox" name="riskItem" value="1">
+                  <div>
+                    <strong style="display:block;font-size:0.94rem;">7. 近期是否经常进行大重量举重、剧烈憋气发力或长期熬夜情绪剧烈波动？</strong>
+                    <span class="card-text" style="font-size:0.8rem;">短时血压骤峰可能诱发已有病变的主动脉内膜破裂。</span>
+                  </div>
+                </label>
+              </div>
+
+              <div style="display:flex;flex-wrap:wrap;gap:12px;">
+                <button type="submit" class="btn btn-primary">生成评估提示</button>
+                <button type="button" id="risk-reset-btn" class="btn btn-outline">重置勾选</button>
+              </div>
+            </form>
+
+            <!-- 风险自测动态输出结果挂载区 -->
+            <div id="risk-result-mount"></div>
+          </div>
+
+          <!-- 右栏：科普反馈与留言表单（含完整 JS 验证 + localStorage 留言板） -->
+          <div>
+            <div class="card">
+              <span class="section-eyebrow">互动留言与纠错反馈</span>
+              <h2 class="card-title" style="font-size:1.35rem;margin-bottom:6px;">科普反馈与建设建议</h2>
+              <p class="card-text" style="margin-bottom:18px;">
+                欢迎提交对本平台科普内容、交互体验或 2027 年《心血管危重症循证科普网》先心病模块的建议（表单含实时字段校验，提交后暂存于本地浏览器）。
+              </p>
+
+              <form id="feedback-form" novalidate>
+                <div class="form-group">
+                  <label for="fb-name" class="form-label">您的称呼 / 姓名<span class="required">*</span></label>
+                  <input type="text" id="fb-name" name="name" class="form-control" placeholder="请输入 2–20 个字符" required>
+                  <p id="err-fb-name" class="form-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="fb-email" class="form-label">联系邮箱<span class="required">*</span></label>
+                  <input type="email" id="fb-email" name="email" class="form-control" placeholder="例如：reader@example.com" required>
+                  <p id="err-fb-email" class="form-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="fb-type" class="form-label">反馈类型<span class="required">*</span></label>
+                  <select id="fb-type" name="type" class="form-control" required>
+                    <option value="">-- 请选择反馈类型 --</option>
+                    <option value="科普内容建议">科普内容建议</option>
+                    <option value="交互与界面反馈">交互与界面反馈</option>
+                    <option value="文献与资料勘误">文献与资料勘误</option>
+                    <option value="2027 先心病模块建议">2027 先心病模块建议</option>
+                  </select>
+                  <p id="err-fb-type" class="form-error" role="alert"></p>
+                </div>
+
+                <div class="form-group">
+                  <label for="fb-content" class="form-label">留言内容（10–300 字）<span class="required">*</span></label>
+                  <textarea id="fb-content" name="content" rows="4" class="form-control" placeholder="请详细描述您的建议或希望补充的医学科普主题..." required></textarea>
+                  <div class="char-counter" id="fb-char-counter">0 / 300 字</div>
+                  <p id="err-fb-content" class="form-error" role="alert"></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width:100%;">提交科普反馈</button>
+              </form>
+            </div>
+
+            <!-- 本地留言展示板 -->
+            <div style="margin-top:24px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+                <h3 style="font-size:1.05rem;font-weight:800;color:var(--color-text);">本地留言板记录</h3>
+                <button type="button" id="clear-feedback-btn" style="font-size:0.8rem;color:var(--color-text-muted);text-decoration:underline;">
+                  清空本地记录
+                </button>
+              </div>
+              <div id="feedback-list-mount" class="feedback-list" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

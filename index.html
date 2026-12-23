@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>主动脉夹层科普与预警平台 — 循证医学急症科普</title>
+  <meta name="description" content="主动脉夹层科普与预警平台：聚焦突发胸背撕裂痛急救预警、Stanford A/B 型交互式解剖图解、高危诱因图表与循证诊疗路径。">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="index">
+  <!-- 公共头部导航栏挂载点（由 js/components.js 统一注入） -->
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- ==================== 首屏急救预警 Hero 区 ==================== -->
+    <section class="hero-section" aria-labelledby="hero-heading">
+      <div class="container">
+        <div class="hero-alert-strip" role="alert">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>急症红色预警：突发撕裂样胸背痛 = 立即平卧制动并拨打 120</span>
+        </div>
+
+        <div class="hero-grid">
+          <div>
+            <h1 id="hero-heading" class="hero-title">识破血管中的“隐形定时炸弹”<br>把握主动脉夹层黄金救治窗</h1>
+            <p class="hero-subtitle">
+              急性主动脉夹层（Aortic Dissection）是起病最凶险的心血管急危重症之一。本平台基于 Mayo Clinic、2024 ESC 指南与《自然综述：心脏病学》等权威循证资料，帮助公众快速识别预警信号、理解分型与规范救治流程。
+            </p>
+            <div class="hero-actions">
+              <a href="contact.html" class="btn btn-alert">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                </svg>
+                <span>立即进行风险自测</span>
+              </a>
+              <a href="#stanford-diagram" class="btn btn-ghost-light">查看 Stanford 分型图解</a>
+            </div>
+          </div>
+
+          <!-- 右侧：动态 SVG 心电/脉搏波纹与急救要点卡 -->
+          <div class="hero-ecg-card" aria-label="生命体征监测装饰与急救要点">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <span style="font-size:0.78rem;font-weight:700;color:#FCA5A5;letter-spacing:0.06em;">ACUTE AORTIC ALERT</span>
+              <span style="font-size:0.75rem;color:rgba(255,255,255,0.75);">心率控制目标 60–80 bpm</span>
+            </div>
+            <!-- 纯代码手写动态心电波纹 SVG -->
+            <svg class="ecg-svg" viewBox="0 0 360 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <pattern id="ecgGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                  <path d="M 20 0 L 0 0 0 20" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+                </pattern>
+              </defs>
+              <rect width="360" height="100" rx="8" fill="url(#ecgGrid)"/>
+              <path class="ecg-line"
+                    d="M0 55 H48 L60 55 L70 43 L80 55 H96 L104 68 L116 14 L128 84 L138 55 H160 L174 38 L188 55 H232 L242 43 L252 55 H268 L276 68 L288 16 L300 82 L310 55 H360"/>
+            </svg>
+            <div class="hero-emergency-tips">
+              <div class="hero-tip-box">
+                <div class="hero-tip-label">第一原则</div>
+                <div class="hero-tip-value">原地平卧 · 严禁自驾</div>
+              </div>
+              <div class="hero-tip-box">
+                <div class="hero-tip-label">首选确诊检查</div>
+                <div class="hero-tip-value">胸痛中心急诊 CTA</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 核心循证数据看板（4 张 KPI 卡片） ==================== -->
+    <section class="kpi-wrapper" aria-label="核心流行病学循证数据看板">
+      <div class="container">
+        <div class="grid grid-4">
+          <article class="kpi-card alert-top">
+            <div class="kpi-value" data-count-to="50" data-prefix="约 " data-suffix="%">约 50%</div>
+            <h2 class="kpi-label">未治疗急性 A 型 48h 高危病死率</h2>
+            <p class="kpi-desc">急性 A 型若未及时干预，发病后每小时病死率约递增 1%–2%，48 小时内风险极高。</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-value" data-count-to="80" data-prefix="约 " data-suffix="%">约 80%</div>
+            <h2 class="kpi-label">患者合并长期高血压病史</h2>
+            <p class="kpi-desc">持续未受控的高血压是撕裂主动脉内膜最常见、也最可预防的上游危险因素。</p>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-value" data-count-to="2" data-suffix=" : 1">2 : 1</div>
+            <h2 class="kpi-label">男女发病比例约 2 : 1</h2>
+            <p class="kpi-desc">男性发病率明显高于女性，高发年龄集中于 60–70 岁，但遗传因素者可提前至 40 岁前。</p>
+          </article>
+
+          <article class="kpi-card alert-top">
+            <div class="kpi-value" data-count-to="120" data-prefix="拨打 " data-suffix="">拨打 120</div>
+            <h2 class="kpi-label">争分夺秒的黄金救治窗口</h2>
+            <p class="kpi-desc">胸背剧痛发作后每一分钟都至关重要，应立即由急救转运至具备大血管救治能力的医院。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 核心交互 1：Stanford A/B 型交互式 SVG 解剖图解 ==================== -->
+    <section class="section" id="stanford-diagram" aria-labelledby="stanford-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">核心交互图解 · Stanford 临床分型</span>
+          <h2 id="stanford-title" class="section-title">Stanford A 型与 B 型交互式主动脉解剖图解</h2>
+          <p class="section-desc">
+            临床上最常采用 Stanford 分型决定急救决策：<strong>只要累及升主动脉即归为 A 型</strong>，需即刻急诊外科手术；<strong>仅累及左锁骨下动脉以远降主动脉为 B 型</strong>，以药物稳压及必要时微创支架（TEVAR）为主。点击右侧按钮可动态高亮病变区域。
+          </p>
+        </div>
+
+        <div class="stanford-panel">
+          <div class="grid grid-split">
+            <!-- 左侧：纯代码手写主动脉解剖 SVG -->
+            <div class="svg-stage">
+              <div id="svg-active-label" class="tag tag-alert" style="margin-bottom:12px;">
+                当前高亮：Stanford A 型（累及升主动脉）
+              </div>
+
+              <svg class="aorta-svg" viewBox="0 0 380 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主动脉夹层 Stanford A型与B型交互解剖图">
+                <defs>
+                  <!-- 正常血管壁渐变 -->
+                  <linearGradient id="aortaBaseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#1E5F99"/>
+                    <stop offset="50%" stop-color="#2E7BC1"/>
+                    <stop offset="100%" stop-color="#164A7A"/>
+                  </linearGradient>
+                  <!-- 假腔撕裂警示渐变 -->
+                  <linearGradient id="tearGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#EF4444"/>
+                    <stop offset="100%" stop-color="#B91C1C"/>
+                  </linearGradient>
+                </defs>
+
+                <!-- 背景心脏轮廓淡影 -->
+                <path d="M125 275 C70 250, 62 185, 112 165 C140 154, 165 170, 178 192 C192 220, 185 278, 125 298 Z"
+                      fill="#E2EDF7" stroke="#C4DCF0" stroke-width="1.5"/>
+                <text x="86" y="246" font-size="11" fill="#64748B" font-weight="600">左心室</text>
+
+                <!-- 主动脉弓上方三支头臂动脉 -->
+                <path d="M168 106 L160 44" stroke="#2268A8" stroke-width="14" stroke-linecap="round"/>
+                <path d="M196 98 L196 36" stroke="#2268A8" stroke-width="12" stroke-linecap="round"/>
+                <path d="M224 108 L234 46" stroke="#2268A8" stroke-width="12" stroke-linecap="round"/>
+
+                <!-- 主动脉完整外轮廓（升主动脉 -> 主动脉弓 -> 降主动脉） -->
+                <path d="M148 242 L148 152 C148 92, 242 92, 242 156 L242 382"
+                      fill="none" stroke="url(#aortaBaseGrad)" stroke-width="44" stroke-linecap="round"/>
+
+                <!-- 真腔（内部正常血流通道） -->
+                <path d="M148 242 L148 152 C148 92, 242 92, 242 156 L242 382"
+                      fill="none" stroke="#93C5FD" stroke-width="24" stroke-linecap="round" opacity="0.55"/>
+
+                <!-- ==================== Stanford A 型动态高亮层 ==================== -->
+                <g id="svg-tear-a" class="tear-highlight active">
+                  <!-- A 型假腔剥离带（累及升主动脉 + 主动脉弓） -->
+                  <path d="M132 232 L132 152 C132 76, 256 76, 256 156 L256 260"
+                        fill="none" stroke="url(#tearGrad)" stroke-width="14" stroke-linecap="round"/>
+                  <!-- 升主动脉内膜破口标记 -->
+                  <circle cx="144" cy="192" r="9" fill="#FEF2F2" stroke="#D9383A" stroke-width="3"/>
+                  <path d="M139 192 L149 192 M144 187 L144 197" stroke="#D9383A" stroke-width="2.2"/>
+                  <!-- 标注引线：破口与假腔 -->
+                  <line x1="134" y1="192" x2="62" y2="176" stroke="#D9383A" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  <rect x="8" y="158" width="96" height="24" rx="5" fill="#D9383A"/>
+                  <text x="56" y="174" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">升主动脉破口</text>
+                </g>
+
+                <!-- ==================== Stanford B 型动态高亮层 ==================== -->
+                <g id="svg-tear-b" class="tear-highlight">
+                  <!-- B 型假腔剥离带（仅累及左锁骨下动脉以远降主动脉） -->
+                  <path d="M256 168 L256 376"
+                        fill="none" stroke="url(#tearGrad)" stroke-width="14" stroke-linecap="round"/>
+                  <!-- 降主动脉近端破口标记 -->
+                  <circle cx="248" cy="184" r="9" fill="#FEF2F2" stroke="#D9383A" stroke-width="3"/>
+                  <path d="M243 184 L253 184 M248 179 L248 189" stroke="#D9383A" stroke-width="2.2"/>
+                  <!-- 标注引线 -->
+                  <line x1="258" y1="184" x2="294" y2="170" stroke="#D9383A" stroke-width="1.5" stroke-dasharray="3 2"/>
+                  <rect x="278" y="152" width="96" height="24" rx="5" fill="#D9383A"/>
+                  <text x="326" y="168" font-size="11" fill="#FFFFFF" font-weight="700" text-anchor="middle">降主动脉破口</text>
+                </g>
+
+                <!-- 静态解剖名称标注 -->
+                <text x="196" y="24" font-size="11.5" fill="#0F4C81" font-weight="700" text-anchor="middle">主动脉弓分支</text>
+                <text x="72" y="124" font-size="12" fill="#0F4C81" font-weight="700">升主动脉</text>
+                <line x1="124" y1="120" x2="144" y2="132" stroke="#64748B" stroke-width="1.2"/>
+
+                <text x="292" y="114" font-size="12" fill="#0F4C81" font-weight="700">主动脉弓</text>
+                <line x1="286" y1="110" x2="246" y2="114" stroke="#64748B" stroke-width="1.2"/>
+
+                <text x="292" y="286" font-size="12" fill="#0F4C81" font-weight="700">降主动脉</text>
+                <line x1="286" y1="282" x2="262" y2="282" stroke="#64748B" stroke-width="1.2"/>
+
+                <text x="206" y="346" font-size="11.5" fill="#1E40AF" font-weight="700" text-anchor="end">真腔 (True)</text>
+                <line x1="210" y1="342" x2="236" y2="342" stroke="#1E40AF" stroke-width="1.2"/>
+
+                <text x="292" y="346" font-size="11.5" fill="#B91C1C" font-weight="700">假腔 (False)</text>
+                <line x1="286" y1="342" x2="262" y2="342" stroke="#B91C1C" stroke-width="1.2"/>
+              </svg>
+
+              <div class="svg-legend">
+                <span class="legend-item"><span class="legend-swatch" style="background:#2E7BC1;"></span>主动脉壁与真腔</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#D9383A;"></span>撕裂假腔高亮区</span>
+                <span class="legend-item"><span class="legend-swatch" style="background:#FEF2F2;border:2px solid #D9383A;"></span>原发内膜破口</span>
+              </div>
+            </div>
+
+            <!-- 右侧：切换按钮与实时更新详情 -->
+            <div>
+              <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:12px;color:var(--color-text);">
+                点击切换分型，对比病变范围与救治策略：
+              </h3>
+              <div class="type-switch-group" role="group" aria-label="Stanford 分型切换按钮">
+                <button type="button" id="btn-stanford-a" class="type-switch-btn active-a" aria-pressed="true">
+                  <strong>Stanford A 型</strong>
+                  <span>累及升主动脉（急诊外科）</span>
+                </button>
+                <button type="button" id="btn-stanford-b" class="type-switch-btn" aria-pressed="false">
+                  <strong>Stanford B 型</strong>
+                  <span>仅累及降主动脉（药物 / TEVAR）</span>
+                </button>
+              </div>
+
+              <!-- 由 js/main.js 动态渲染分型循证说明 -->
+              <div id="stanford-info-mount" aria-live="polite"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 全站板块快捷导览卡片 ==================== -->
+    <section class="section section-alt" aria-labelledby="guide-title">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="section-eyebrow">全站知识导览</span>
+          <h2 id="guide-title" class="section-title">系统掌握主动脉夹层循证知识体系</h2>
+          <p class="section-desc">从病理机制与危险因素图表，到急诊诊疗手术对比、顶级医学文献库与风险自测工具，一站式获取清晰可靠的医疗科普。</p>
+        </div>
+
+        <div class="grid grid-4">
+          <article class="card card-hover">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>
+              </svg>
+            </div>
+            <h3 class="card-title">疾病与病因</h3>
+            <p class="card-text" style="margin-bottom:14px;">拆解主动脉壁三层剥离过程，结合原生 Canvas 图表揭示高血压与遗传因素分布规律。</p>
+            <a href="pathology.html" style="font-size:0.88rem;font-weight:700;">进入病因专题 &rarr;</a>
+          </article>
+
+          <article class="card card-hover">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 2v20M2 12h20"/>
+              </svg>
+            </div>
+            <h3 class="card-title">诊疗与手术</h3>
+            <p class="card-text" style="margin-bottom:14px;">对比急性期降压控心率、A 型开放手术与 B 型微创 TEVAR 支架，梳理 5 阶段临床路径。</p>
+            <a href="treatment.html" style="font-size:0.88rem;font-weight:700;">查看诊疗方案 &rarr;</a>
+          </article>
+
+          <article class="card card-hover">
+            <div class="card-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
+            </div>
+            <h3 class="card-title">权威文献库</h3>
+            <p class="card-text" style="margin-bottom:14px;">收录 8 篇 2020 年后 Mayo Clinic、ESC 指南与柳叶刀子刊真实文献，支持实时检索。</p>
+            <a href="references.html" style="font-size:0.88rem;font-weight:700;">检索权威文献 &rarr;</a>
+          </article>
+
+          <article class="card card-hover">
+            <div class="card-icon alert">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+            </div>
+            <h3 class="card-title">风险自测与反馈</h3>
+            <p class="card-text" style="margin-bottom:14px;">1 分钟完成主动脉健康风险分层自测，获取行动提示并提交科普改进建议。</p>
+            <a href="contact.html" class="text-alert" style="font-size:0.88rem;font-weight:700;">开始风险自测 &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 公共页脚挂载点 -->
+  <div id="site-footer-mount"></div>
+
+  <!-- 顺序加载原生脚本（严禁 ES Modules，确保 file:// 协议双击零报错） -->
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

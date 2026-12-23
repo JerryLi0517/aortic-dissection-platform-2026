@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>疾病与病因 — 主动脉夹层科普与预警平台</title>
+  <meta name="description" content="深入解析主动脉壁三层剥离病理机制、高血压与遗传结缔组织病等高危诱因，并配原生 Canvas 流行病学图表与典型症状清单。">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="pathology">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- 子页横幅页头 -->
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="index.html">首页</a>
+          <span>/</span>
+          <span>疾病与病因</span>
+        </nav>
+        <h1>病理机制、高危诱因与典型症状识别</h1>
+        <p>理解主动脉壁“内膜—中膜—外膜”如何发生撕裂与剥离，识别长期高血压与遗传结缔组织病背后的致病规律。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 主动脉壁三层结构与剥离过程 SVG 示意 ==================== -->
+    <section class="section" aria-labelledby="wall-svg-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">微观病理图解 · 原创矢量 SVG</span>
+          <h2 id="wall-svg-title" class="section-title">主动脉壁三层结构与“真腔 / 假腔”形成机制</h2>
+          <p class="section-desc">
+            健康主动脉壁由<strong>内膜（Intima）</strong>、富含弹性纤维的<strong>中膜（Media）</strong>与坚韧的<strong>外膜（Adventitia）</strong>紧密贴合而成。当高速高压血流冲破受损内膜进入中膜层，便会像撕开多层胶带一样将管壁纵向剥离，形成原本的<strong>真腔</strong>与异常充血扩张的<strong>假腔</strong>。
+          </p>
+        </div>
+
+        <div class="card">
+          <svg viewBox="0 0 860 320" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="主动脉壁三层结构与真假腔剥离过程示意图">
+            <defs>
+              <marker id="arrowRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#D9383A"/>
+              </marker>
+              <marker id="arrowBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#0F4C81"/>
+              </marker>
+            </defs>
+
+            <!-- 左侧：正常主动脉壁三层结构 -->
+            <rect x="16" y="16" width="350" height="288" rx="14" fill="#F8FBFF" stroke="#C4DCF0" stroke-width="1.5"/>
+            <text x="191" y="44" font-size="15" font-weight="800" fill="#0F4C81" text-anchor="middle">一、正常主动脉壁（三层紧密贴合）</text>
+
+            <!-- 外膜 -->
+            <rect x="52" y="70" width="278" height="22" rx="4" fill="#334155"/>
+            <!-- 中膜 -->
+            <rect x="52" y="92" width="278" height="32" fill="#E11D48" opacity="0.22"/>
+            <!-- 内膜 -->
+            <rect x="52" y="124" width="278" height="10" fill="#0F4C81"/>
+            <!-- 管腔血流区 -->
+            <rect x="52" y="134" width="278" height="72" fill="#DBEAFE"/>
+            <!-- 对侧内膜/中膜/外膜 -->
+            <rect x="52" y="206" width="278" height="10" fill="#0F4C81"/>
+            <rect x="52" y="216" width="278" height="32" fill="#E11D48" opacity="0.22"/>
+            <rect x="52" y="248" width="278" height="22" rx="4" fill="#334155"/>
+
+            <!-- 正常血流箭头 -->
+            <line x1="88" y1="170" x2="288" y2="170" stroke="#0F4C81" stroke-width="3.5" marker-end="url(#arrowBlue)"/>
+            <text x="191" y="160" font-size="13" font-weight="700" fill="#0F4C81" text-anchor="middle">正常单通道血流（真腔）</text>
+
+            <!-- 三层文字标注 -->
+            <text x="64" y="85" font-size="11.5" fill="#FFFFFF" font-weight="700">外膜 Adventitia（结缔组织保护层）</text>
+            <text x="64" y="112" font-size="11.5" fill="#9F1239" font-weight="700">中膜 Media（弹力纤维与平滑肌层）</text>
+            <text x="191" y="289" font-size="12" fill="#0F4C81" font-weight="700" text-anchor="middle">蓝色细层 = 内膜 Intima（光滑内皮层）</text>
+
+            <!-- 中间演化箭头 -->
+            <path d="M380 160 H428" stroke="#D9383A" stroke-width="4" marker-end="url(#arrowRed)"/>
+            <text x="404" y="144" font-size="12" font-weight="800" fill="#D9383A" text-anchor="middle">高压撕裂</text>
+
+            <!-- 右侧：主动脉夹层剥离状态 -->
+            <rect x="444" y="16" width="400" height="288" rx="14" fill="#FFF7F7" stroke="#F5C2C3" stroke-width="1.5"/>
+            <text x="644" y="44" font-size="15" font-weight="800" fill="#B52628" text-anchor="middle">二、主动脉夹层（内膜破口 → 假腔剥离）</text>
+
+            <!-- 外膜（受压外膨） -->
+            <path d="M478 86 Q644 54 810 86 L810 104 Q644 74 478 104 Z" fill="#334155"/>
+            <!-- 假腔（高压血液涌入中膜剥离形成） -->
+            <path d="M558 104 Q660 80 810 104 L810 164 Q672 156 566 136 Z" fill="#FCA5A5" stroke="#D9383A" stroke-width="1.5"/>
+            <!-- 剥离漂浮的内膜片（Intimal Flap） -->
+            <path d="M478 124 H544 M566 136 Q680 158 810 164" fill="none" stroke="#0F4C81" stroke-width="8" stroke-linecap="round"/>
+            <!-- 受压变窄的真腔 -->
+            <path d="M478 134 H558 L810 170 L810 212 H478 Z" fill="#DBEAFE"/>
+            <!-- 对侧正常管壁 -->
+            <rect x="478" y="212" width="332" height="10" fill="#0F4C81"/>
+            <rect x="478" y="222" width="332" height="26" fill="#E11D48" opacity="0.22"/>
+            <rect x="478" y="248" width="332" height="22" rx="4" fill="#334155"/>
+
+            <!-- 血液经破口冲入假腔的红色箭头 -->
+            <path d="M500 168 Q544 166 562 128 Q585 106 742 122" fill="none" stroke="#D9383A" stroke-width="3.5" stroke-dasharray="6 3" marker-end="url(#arrowRed)"/>
+            <!-- 真腔受压血流箭头 -->
+            <line x1="500" y1="190" x2="770" y2="194" stroke="#0F4C81" stroke-width="3" marker-end="url(#arrowBlue)"/>
+
+            <!-- 破口闪烁圆点标注 -->
+            <circle cx="556" cy="130" r="8" fill="#FEF2F2" stroke="#D9383A" stroke-width="3"/>
+            <text x="530" y="114" font-size="11.5" font-weight="800" fill="#B52628" text-anchor="middle">内膜破口</text>
+
+            <text x="706" y="138" font-size="12.5" font-weight="800" fill="#991B1B" text-anchor="middle">假腔（高压扩张·易破裂）</text>
+            <text x="644" y="202" font-size="12" font-weight="700" fill="#0F4C81" text-anchor="middle">受压变窄的真腔（可致脏器缺血）</text>
+            <text x="644" y="289" font-size="12" font-weight="700" fill="#B52628" text-anchor="middle">外膜一旦承压破裂，将引发致命性大出血或心包填塞</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 高危诱因三大分类卡片 ==================== -->
+    <section class="section section-alt" aria-labelledby="etiology-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">高危致病因素</span>
+          <h2 id="etiology-title" class="section-title">三大类核心高危诱因</h2>
+          <p class="section-desc">主动脉夹层通常是“管壁结构变脆”与“血流冲击压力过高”共同作用的结果，临床归纳为以下三大致病类别。</p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card card-hover">
+            <span class="tag tag-alert" style="margin-bottom:12px;">首要可控诱因</span>
+            <h3 class="card-title">1. 血流动力学因素</h3>
+            <p class="card-text">
+              <strong>长期未控制的高血压</strong>是最主要诱因（见于约 75%–80% 的患者）。血压剧烈波动、骤然停用降压药、高强度憋气举重或吸食可卡因等交感兴奋物质，会瞬间增大主动脉壁剪切力，直接冲破内膜。
+            </p>
+          </article>
+
+          <article class="card card-hover">
+            <span class="tag tag-warning" style="margin-bottom:12px;">年轻患者核心病因</span>
+            <h3 class="card-title">2. 遗传性结缔组织病</h3>
+            <p class="card-text">
+              基因突变导致主动脉中膜弹力纤维变性脆弱，常见于 40 岁以下患者。典型疾病包括：<strong>马凡综合征（Marfan）</strong>、<strong>Loeys-Dietz 综合征</strong>、<strong>血管型 Ehlers-Danlos 综合征</strong>及 <strong>Turner 综合征</strong>，具有显著家族聚集性。
+            </p>
+          </article>
+
+          <article class="card card-hover">
+            <span class="tag" style="margin-bottom:12px;">结构与后天获得性因素</span>
+            <h3 class="card-title">3. 结构异常与后天因素</h3>
+            <p class="card-text">
+              包括先天性<strong>二叶式主动脉瓣（BAV）</strong>、<strong>主动脉缩窄</strong>、既有胸主动脉瘤、重度<strong>动脉粥样硬化</strong>、大动脉炎、既往心脏手术或导管介入史，以及妊娠晚期血流动力学负荷激增等。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 核心交互 2：纯原生 Canvas 数据可视化图表（2 幅） ==================== -->
+    <section class="section" aria-labelledby="charts-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">循证数据可视化 · 纯原生 HTML5 Canvas</span>
+          <h2 id="charts-title" class="section-title">主动脉夹层流行病学危险因素与年龄分布特征</h2>
+          <p class="section-desc">以下两幅图表完全由原生 Canvas 2D API 实时绘制，自动适配高清屏（DPR）与多端窗口缩放。</p>
+        </div>
+
+        <div class="grid grid-2">
+          <!-- 图表 1：横向柱状图 -->
+          <article class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">图表 1：常见高危危险因素合并占比</h3>
+              <span class="chart-source">数据源自 IRAD 及 Nature Reviews Cardiology (2021)</span>
+            </div>
+            <div class="canvas-wrapper">
+              <canvas id="risk-factors-chart" aria-label="主动脉夹层常见高危危险因素分布占比横向柱状图"></canvas>
+            </div>
+            <p class="card-text" style="margin-top:12px;font-size:0.8rem;">
+              注：同一患者可合并多项危险因素，故各项百分比之和超过 100%；高血压高居首位（约 80%）。
+            </p>
+          </article>
+
+          <!-- 图表 2：年龄段病因对比图 -->
+          <article class="chart-card">
+            <div class="chart-header">
+              <h3 class="chart-title">图表 2：不同年龄段发病主因对比（≥40岁 vs &lt;40岁）</h3>
+              <span class="chart-source">综合 ESC 2024 指南与国际注册队列特征</span>
+            </div>
+            <div class="canvas-wrapper">
+              <canvas id="age-comparison-chart" aria-label="40岁以上与40岁以下主动脉夹层发病主因对比柱状图"></canvas>
+            </div>
+            <p class="card-text" style="margin-top:12px;font-size:0.8rem;">
+              解读：40 岁以上以长期高血压主导（82%）；40 岁以下年轻患者中遗传结缔组织病与二叶瓣等先天畸形合计占比近 60%。
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 典型症状识别清单 ==================== -->
+    <section class="section section-alt" aria-labelledby="symptoms-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow alert">临床预警清单</span>
+          <h2 id="symptoms-title" class="section-title">需要高度警惕的 5 类典型与非典型症状</h2>
+          <p class="section-desc">主动脉夹层常被称为“伟大的模仿者”，除剧烈胸背痛外，还可因累及分支血管表现为神经系统或消化道缺血症状。</p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card card-alert">
+            <span class="tag tag-alert" style="margin-bottom:8px;">最典型核心表现</span>
+            <h3 class="card-title">突发胸背“撕裂样”剧痛</h3>
+            <p class="card-text">疼痛常在数秒内即达顶峰，呈刀割样或撕裂样，可沿脊柱从前胸放射至肩胛间区、腰背部甚至腹部，常规硝酸甘油多无法缓解。</p>
+          </article>
+
+          <article class="card">
+            <span class="tag" style="margin-bottom:8px;">体征线索</span>
+            <h3 class="card-title">双上肢血压 / 脉搏不对称</h3>
+            <p class="card-text">当夹层累及无名动脉或左锁骨下动脉开口时，可出现左右上肢收缩压差 &gt;20 mmHg，或一侧桡动脉脉搏明显减弱、消失。</p>
+          </article>
+
+          <article class="card">
+            <span class="tag" style="margin-bottom:8px;">中枢神经预警</span>
+            <h3 class="card-title">突发晕厥或脑卒中样症状</h3>
+            <p class="card-text">约 10%–15% 的 A 型患者因急性心包填塞或颈动脉受累出现突发晕厥、一侧肢体偏瘫、言语不清或视力障碍，切忌误作普通中风溶栓。</p>
+          </article>
+
+          <article class="card">
+            <span class="tag" style="margin-bottom:8px;">内脏灌注不良</span>
+            <h3 class="card-title">剧烈腹痛与少尿无尿</h3>
+            <p class="card-text">撕裂向下延伸累及腹腔干、肠系膜动脉或肾动脉时，可引发难以解释的剧烈腹痛、肠缺血坏死或急性肾功能衰竭。</p>
+          </article>
+
+          <article class="card">
+            <span class="tag" style="margin-bottom:8px;">外周缺血表现</span>
+            <h3 class="card-title">下肢发凉、苍白与麻木</h3>
+            <p class="card-text">髂动脉或股动脉真腔受压闭塞时，单侧或双侧下肢可突发苍白、皮温降低、疼痛麻木甚至截瘫（脊髓动脉受累）。</p>
+          </article>
+
+          <article class="card" style="display:flex;flex-direction:column;justify-content:center;background:var(--color-primary-light);border-color:var(--color-primary-border);">
+            <h3 class="card-title text-primary">不确定自身风险？</h3>
+            <p class="card-text" style="margin-bottom:14px;">前往风险自测工具勾选症状与病史，获取即时循证分级行动建议。</p>
+            <a href="contact.html" class="btn btn-primary" style="align-self:flex-start;">前往健康风险自测 &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

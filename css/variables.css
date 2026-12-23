@@ -1,0 +1,186 @@
+/* ==========================================================================
+   全局设计体系变量与基础重置 (css/variables.css)
+   项目名称：《主动脉夹层科普与预警平台》
+   设计风格：现代循证医疗权威风（参考 Mayo Clinic 视觉质感）
+   ========================================================================== */
+
+:root {
+  /* 核心配色方案 */
+  --color-primary: #0F4C81;          /* 权威医疗蓝（主色） */
+  --color-primary-dark: #0A355C;     /* 深蓝（悬停与强调） */
+  --color-primary-light: #E8F1F8;    /* 浅蓝辅助背景 */
+  --color-primary-border: #C4DCF0;   /* 浅蓝边框 */
+
+  --color-alert: #D9383A;            /* 动脉急救红（警示强调色） */
+  --color-alert-dark: #B52628;       /* 深红（悬停） */
+  --color-alert-bg: #FDF2F2;         /* 浅红背景 */
+  --color-alert-border: #F5C2C3;     /* 浅红边框 */
+
+  --color-warning: #D97706;          /* 橙黄（高危提醒） */
+  --color-warning-bg: #FFFBEB;       /* 浅黄背景 */
+  --color-success: #0D7A5F;          /* 医疗绿（安全/达标提示） */
+  --color-success-bg: #ECFDF5;       /* 浅绿背景 */
+
+  --color-bg: #F4F7FA;               /* 页面底色 */
+  --color-surface: #FFFFFF;          /* 卡片表面底色 */
+  --color-surface-alt: #F8FAFC;      /* 次级卡片/表格表头底色 */
+  --color-border: #E2E8F0;           /* 常规分割线与边框 */
+
+  --color-text: #1E293B;             /* 正文主文字色 */
+  --color-text-muted: #64748B;       /* 次要说明文字色 */
+  --color-text-light: #94A3B8;       /* 占位/禁用文字色 */
+
+  /* 字体与排版阶梯（纯系统无衬线字体栈，零外部依赖） */
+  --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB",
+               "Microsoft YaHei", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --text-xs: 0.75rem;    /* 12px */
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.125rem;   /* 18px */
+  --text-xl: 1.25rem;    /* 20px */
+  --text-2xl: 1.5rem;    /* 24px */
+  --text-3xl: 2rem;      /* 32px */
+  --text-4xl: 2.5rem;    /* 40px */
+
+  /* 间距与圆角 */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
+
+  /* 层次阴影 */
+  --shadow-sm: 0 1px 3px rgba(15, 76, 129, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 4px 14px rgba(15, 76, 129, 0.08), 0 2px 4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 12px 28px rgba(15, 76, 129, 0.12), 0 4px 10px rgba(15, 23, 42, 0.05);
+  --shadow-alert: 0 8px 24px rgba(217, 56, 58, 0.16);
+
+  /* 动效与层级 */
+  --transition-fast: 160ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  --header-height: 72px;
+  --container-max: 1200px;
+  --z-header: 100;
+  --z-drawer: 200;
+  --z-float: 150;
+  --z-modal: 300;
+}
+
+/* 基础重置 */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.65;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 页面内容柔和淡入动画 */
+main {
+  flex: 1 0 auto;
+  animation: pageFadeIn 0.45s ease-out both;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--color-primary-dark);
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* 键盘无障碍聚焦环 */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* 辅助类 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.text-primary { color: var(--color-primary); }
+.text-alert { color: var(--color-alert); }
+.text-muted { color: var(--color-text-muted); }
+.text-center { text-align: center; }

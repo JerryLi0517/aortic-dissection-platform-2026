@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>诊疗与手术 — 主动脉夹层科普与预警平台</title>
+  <meta name="description" content="了解主动脉夹层急诊诊断金标准（CTA/TEE/MRA）、药物稳压控心率、Stanford A型外科开放手术、B型TEVAR腔内修复对比及五阶段临床救治路径。">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body data-page="treatment">
+  <div id="site-header-mount"></div>
+
+  <main>
+    <!-- 子页横幅页头 -->
+    <section class="page-banner">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          <a href="index.html">首页</a>
+          <span>/</span>
+          <span>诊疗与手术</span>
+        </nav>
+        <h1>急诊诊断金标准、手术方案对比与临床路径</h1>
+        <p>依据 2024 ESC 主动脉疾病指南与国际顶级心血管中心共识，系统呈现从胸痛中心快速分诊到终身随访的规范化诊疗体系。</p>
+      </div>
+    </section>
+
+    <!-- ==================== 急诊诊断“金标准”流程 ==================== -->
+    <section class="section" aria-labelledby="diag-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">急诊快速确诊路径</span>
+          <h2 id="diag-title" class="section-title">急诊诊断“金标准”四步流程</h2>
+          <p class="section-desc">急性胸痛鉴别诊断中，快速且准确的影像学检查是区分主动脉夹层与急性心肌梗死、肺栓塞的核心，避免误用抗凝或溶栓药物带来灾难性出血。</p>
+        </div>
+
+        <div class="flow-steps">
+          <article class="flow-step">
+            <span class="flow-step-num">1</span>
+            <h3 class="card-title">胸痛中心快速分诊</h3>
+            <p class="card-text">立即完成心电图、双上肢血压测量、D-二聚体及床旁风险评分（ADD-RS），高度怀疑者即刻启动大血管绿色通道。</p>
+          </article>
+
+          <article class="flow-step" style="border-color:var(--color-primary);background:var(--color-primary-light);">
+            <span class="flow-step-num" style="background:var(--color-alert);">2</span>
+            <h3 class="card-title text-primary">主动脉增强 CTA（首选）</h3>
+            <p class="card-text"><strong>急诊确诊金标准</strong>，敏感度与特异度均超过 95%。数分钟内清晰显示内膜破口位置、真假腔范围及各重要分支受累情况。</p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-step-num">3</span>
+            <h3 class="card-title">经食道超声（TEE）</h3>
+            <p class="card-text">适用于血流动力学极不稳定、无法转运至 CT 室或术中实时评估主动脉瓣关闭不全与心包积液的危重患者。</p>
+          </article>
+
+          <article class="flow-step">
+            <span class="flow-step-num">4</span>
+            <h3 class="card-title">磁共振血管造影（MRA）</h3>
+            <p class="card-text">无电离辐射、软组织分辨率高，但检查耗时较长，主要用于病情稳定者、碘造影剂过敏者及术后长期影像随访。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 核心交互 3：诊疗方案交互对比选项卡 ==================== -->
+    <section class="section section-alt" aria-labelledby="tabs-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">核心交互对比 · 循证治疗策略</span>
+          <h2 id="tabs-title" class="section-title">四大诊疗与管理方案深度对比</h2>
+          <p class="section-desc">点击下方选项卡，切换查看急性期药物控制、Stanford A 型外科开放手术、Stanford B 型微创 TEVAR 腔内修复及终身随访要点。</p>
+        </div>
+
+        <!-- 选项卡按钮栏与动态面板（由 js/main.js 渲染与切换） -->
+        <div id="treatment-tabs-nav" class="tabs-nav" role="tablist" aria-label="诊疗方案选项卡"></div>
+        <div id="treatment-tab-panel" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 救治临床路径 5 阶段时间轴 ==================== -->
+    <section class="section" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">全周期临床路径</span>
+          <h2 id="timeline-title" class="section-title">从发病到终身管理的 5 个关键阶段</h2>
+          <p class="section-desc">规范的急救链条需要院前、急诊、外科/介入团队与患者长期自我管理的紧密衔接。</p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <span class="timeline-dot urgent" aria-hidden="true"></span>
+            <span class="tag tag-alert" style="margin-bottom:6px;">阶段 1 · 院前黄金时间（0–30 分钟）</span>
+            <h3 class="card-title">识别撕裂痛、原地静卧与 120 转运</h3>
+            <p class="card-text">出现突发剧烈胸背撕裂痛立即停止活动并拨打 120，保持情绪镇静以减少血压骤升，切忌自行服药观望或独自驾车就医。</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot urgent" aria-hidden="true"></span>
+            <span class="tag tag-alert" style="margin-bottom:6px;">阶段 2 · 急诊抢救室（30–60 分钟）</span>
+            <h3 class="card-title">快速 CTA 确诊与静脉“降心率、降血压、镇痛”</h3>
+            <p class="card-text">在有创血压与心电监护下优先使用静脉 β 受体阻滞剂降低左室射血剪切力，通过全程主动脉 CTA 明确 Stanford 分型与分支灌注状态。</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="tag" style="margin-bottom:6px;">阶段 3 · 核心外科或介入干预</span>
+            <h3 class="card-title">A 型急诊开胸置换 / B 型稳压或 TEVAR 微创支架</h3>
+            <p class="card-text">Stanford A 型立即进入手术室行升主动脉/全弓置换及象鼻支架植入；Stanford B 型按复杂程度实施强化药物治疗或股动脉微创 TEVAR 封闭原发破口。</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="tag" style="margin-bottom:6px;">阶段 4 · ICU 监护与早期康复</span>
+            <p class="card-text">术后在心脏重症监护室密切监测神经功能、肾脏与脊髓灌注，平稳过渡至口服联合降压方案，并在康复师指导下循序渐进恢复日常活动。</p>
+          </article>
+
+          <article class="timeline-item">
+            <span class="timeline-dot" style="background:var(--color-success);box-shadow:0 0 0 2px var(--color-success);" aria-hidden="true"></span>
+            <span class="tag tag-success" style="margin-bottom:6px;">阶段 5 · 出院后终身随访与二级预防</span>
+            <h3 class="card-title">长期控压 &lt;130/80 mmHg 与定期 CTA/CMR 复查</h3>
+            <p class="card-text">按出院后 1、3、6、12 个月及之后每年 1 次的节奏复查主动脉影像，严格戒烟、杜绝剧烈负重与憋气用力，守护远期血管安全。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/components.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
