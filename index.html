@@ -17,10 +17,10 @@
     <!-- ==================== 首屏急救预警 Hero 区 ==================== -->
     <section class="hero-section" aria-labelledby="hero-heading">
       <div class="container">
-        <div class="hero-alert-strip" role="alert">
+        <button type="button" class="hero-alert-strip clickable" data-open-emergency aria-label="查看突发撕裂样胸背痛 120 急救四步指南">
           <span class="pulse-dot" aria-hidden="true"></span>
-          <span>急症红色预警：突发撕裂样胸背痛 = 立即平卧制动并拨打 120</span>
-        </div>
+          <span>急症红色预警：突发撕裂样胸背痛 = 立即拨打 120（点击查看急救四步法 &rarr;）</span>
+        </button>
 
         <div class="hero-grid">
           <div>
@@ -198,7 +198,19 @@
 
                 <text x="292" y="346" font-size="11.5" fill="#B91C1C" font-weight="700">假腔 (False)</text>
                 <line x1="286" y1="342" x2="262" y2="342" stroke="#B91C1C" stroke-width="1.2"/>
+
+                <!-- 透明可点击交互热区：支持直接点击升主动脉 / 降主动脉切换分型 -->
+                <path id="hotspot-a" class="svg-hotspot" d="M120 250 L120 140 C120 74, 232 74, 232 136"
+                      fill="none" stroke="transparent" stroke-width="46">
+                  <title>点击查看 Stanford A 型（累及升主动脉）</title>
+                </path>
+                <path id="hotspot-b" class="svg-hotspot" d="M242 162 L242 385"
+                      fill="none" stroke="transparent" stroke-width="52">
+                  <title>点击查看 Stanford B 型（仅累及降主动脉）</title>
+                </path>
               </svg>
+
+              <p style="font-size:0.75rem;color:var(--color-text-muted);margin-top:8px;">提示：可直接点击图中升主动脉或降主动脉区域，或点击右侧按钮切换分型</p>
 
               <div class="svg-legend">
                 <span class="legend-item"><span class="legend-swatch" style="background:#2E7BC1;"></span>主动脉壁与真腔</span>

@@ -75,6 +75,47 @@
         <!-- 选项卡按钮栏与动态面板（由 js/main.js 渲染与切换） -->
         <div id="treatment-tabs-nav" class="tabs-nav" role="tablist" aria-label="诊疗方案选项卡"></div>
         <div id="treatment-tab-panel" aria-live="polite"></div>
+
+        <!-- 一览对比表（响应式横向滚动，便于快速横向比较） -->
+        <div style="margin-top:32px;">
+          <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:14px;color:var(--color-text);">核心治疗策略关键维度一览表</h3>
+          <div class="table-responsive">
+            <table class="medical-table">
+              <thead>
+                <tr>
+                  <th>治疗策略</th>
+                  <th>主要适用分型</th>
+                  <th>核心作用机制</th>
+                  <th>创伤与麻醉方式</th>
+                  <th>核心随访重点</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>急性期药物控制（OMT）</strong></td>
+                  <td>全部 A / B 型基础治疗；非复杂性 B 型首选</td>
+                  <td>静脉 β 受体阻滞剂降心率至 60–80 次/分、控收缩压 100–120 mmHg，降低管壁剪切力</td>
+                  <td>无创 / 静脉滴定与动脉压监护</td>
+                  <td>过渡至口服联合降压，每日居家监测血压心率</td>
+                </tr>
+                <tr>
+                  <td><strong>外科开放手术（含孙氏手术）</strong></td>
+                  <td>急性 Stanford A 型（急诊首选）</td>
+                  <td>切除破口段升主动脉植入人工血管，必要时同期行主动脉瓣修复/置换及全弓+象鼻支架</td>
+                  <td>开胸、体外循环与脑保护技术</td>
+                  <td>监测吻合口、残余夹层与人工瓣膜功能，定期 CTA</td>
+                </tr>
+                <tr>
+                  <td><strong>腔内修复术（TEVAR）</strong></td>
+                  <td>复杂性 B 型急诊；高危非复杂性 B 型亚急性期</td>
+                  <td>股动脉微创导入覆膜支架封堵降主动脉原发破口，扩大真腔并诱导假腔血栓化</td>
+                  <td>微创介入，创伤小、恢复快</td>
+                  <td>定期 CTA/CMR 排查内漏（Endoleak）与支架移位</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
       </div>
     </section>
 

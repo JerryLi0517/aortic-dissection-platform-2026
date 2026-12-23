@@ -226,7 +226,7 @@
 
           <div class="footer-bottom">
             <span>&copy; 2026 主动脉夹层科普与预警平台 · 《Web技术应用》课程设计作品</span>
-            <span>纯原生 HTML5 / CSS3 / ES6 · 100% 原创矢量 SVG 与 Canvas 图表</span>
+            <span>纯原生 HTML5 / CSS3 / ES6 · 制作人：<strong style="color:#FFFFFF;">JerryLi</strong></span>
           </div>
         </div>
       </footer>
@@ -265,10 +265,126 @@
     });
   }
 
+  /**
+   * 注入顶部阅读进度条
+   */
+  function initReadingProgress() {
+    const bar = document.createElement('div');
+    bar.className = 'reading-progress';
+    bar.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(bar);
+
+    function updateBar() {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? Math.min(100, (scrollTop / docHeight) * 100) : 0;
+      bar.style.width = pct.toFixed(1) + '%';
+    }
+
+    window.addEventListener('scroll', updateBar, { passive: true });
+    updateBar();
+  }
+
+  /**
+   * 注入全局“急诊 120 黄金自救四步指南”弹窗
+   */
+  function initEmergencyModal() {
+    const modal = document.createElement('div');
+    modal.className = 'modal-backdrop';
+    modal.id = 'emergency-guide-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'emergency-modal-title');
+    modal.setAttribute('aria-hidden', 'true');
+    modal.innerHTML = `
+      <div class="modal-dialog">
+        <div class="modal-header-alert">
+          <div>
+            <div style="font-size:0.75rem;opacity:0.88;font-weight:700;letter-spacing:0.06em;">EMERGENCY 120 ACTION GUIDE</div>
+            <h3 id="emergency-modal-title" style="font-size:1.2rem;font-weight:800;margin-top:2px;">突发撕裂样胸背痛 · 黄金急救四步法</h3>
+          </div>
+          <button type="button" id="emergency-modal-close" aria-label="关闭急救弹窗" style="width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,0.18);color:#FFF;display:inline-flex;align-items:center;justify-content:center;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <div class="emergency-step-list">
+            <div class="emergency-step-item">
+              <span class="emergency-step-badge">1</span>
+              <div>
+                <strong style="display:block;font-size:0.94rem;">立即原地平卧制动，保持情绪平稳</strong>
+                <span class="card-text" style="font-size:0.84rem;">停止一切体力活动与走动，避免焦虑哭喊或用力屏气，防止血压骤升撕裂扩大。</span>
+              </div>
+            </div>
+            <div class="emergency-step-item">
+              <span class="emergency-step-badge">2</span>
+              <div>
+                <strong style="display:block;font-size:0.94rem;">即刻拨打 120，明确告知“疑似急性主动脉夹层”</strong>
+                <span class="card-text" style="font-size:0.84rem;">请救护车优先转运至具备<strong>胸痛中心及心脏大血管外科手术条件</strong>的三甲医院。</span>
+              </div>
+            </div>
+            <div class="emergency-step-item">
+              <span class="emergency-step-badge">3</span>
+              <div>
+                <strong style="display:block;font-size:0.94rem;">严禁自行驾车就医，勿盲目服用阿司匹林或抗凝药</strong>
+                <span class="card-text" style="font-size:0.84rem;">主动脉夹层极易与心梗混淆；在 CTA 确诊前盲目抗凝或溶栓可能引发致命大出血。</span>
+              </div>
+            </div>
+            <div class="emergency-step-item">
+              <span class="emergency-step-badge">4</span>
+              <div>
+                <strong style="display:block;font-size:0.94rem;">家属提前准备病史清单</strong>
+                <span class="card-text" style="font-size:0.84rem;">记录发病精确时间、平时血压与用药情况、是否有马凡综合征或主动脉瘤家族史。</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;">
+            <a href="contact.html" class="btn btn-outline">前往风险自测</a>
+            <button type="button" id="emergency-modal-ok" class="btn btn-alert">我已了解急救要点</button>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    function setOpen(open) {
+      modal.classList.toggle('open', open);
+      modal.setAttribute('aria-hidden', String(!open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    AorticPlatform.openEmergencyModal = function () {
+      setOpen(true);
+    };
+
+    document.getElementById('emergency-modal-close').addEventListener('click', function () {
+      setOpen(false);
+    });
+    document.getElementById('emergency-modal-ok').addEventListener('click', function () {
+      setOpen(false);
+    });
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) setOpen(false);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('open')) setOpen(false);
+    });
+
+    // 委托监听所有带 data-open-emergency 属性的触发元素
+    document.addEventListener('click', function (e) {
+      if (e.target.closest('[data-open-emergency]')) {
+        e.preventDefault();
+        setOpen(true);
+      }
+    });
+  }
+
   // 页面 DOM 解析完成后自动注入公共组件
   document.addEventListener('DOMContentLoaded', function () {
     renderHeader();
     renderFooter();
     initBackToTop();
+    initReadingProgress();
+    initEmergencyModal();
   });
 })(window);

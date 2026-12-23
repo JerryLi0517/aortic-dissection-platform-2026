@@ -156,6 +156,20 @@
       selectType('B');
     });
 
+    // 支持直接点击 SVG 内部升主动脉 / 降主动脉热区切换分型
+    const hotspotA = document.getElementById('hotspot-a');
+    const hotspotB = document.getElementById('hotspot-b');
+    if (hotspotA) {
+      hotspotA.addEventListener('click', function () {
+        selectType('A');
+      });
+    }
+    if (hotspotB) {
+      hotspotB.addEventListener('click', function () {
+        selectType('B');
+      });
+    }
+
     // 默认展示极高危的 Stanford A 型
     selectType('A');
   }
@@ -301,8 +315,10 @@
                 <p class="card-text">${item.summary}</p>
               </div>
               <div class="ref-footer">
-                <span class="text-muted" style="font-size:0.78rem;">核验年份：${item.year} 年</span>
-                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="padding:7px 14px;font-size:0.82rem;">
+                <button type="button" class="btn btn-outline copy-ref-btn" data-ref-id="${item.id}" style="padding:7px 12px;font-size:0.8rem;">
+                  复制引用
+                </button>
+                <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding:7px 14px;font-size:0.8rem;">
                   <span>阅读原始文献</span>
                   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
                     <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
@@ -335,6 +351,26 @@
         renderList();
       });
     }
+
+    // 一键复制规范引用格式
+    listMount.addEventListener('click', function (e) {
+      const btn = e.target.closest('.copy-ref-btn');
+      if (!btn) return;
+      const item = refs.find(function (r) {
+        return r.id === btn.dataset.refId;
+      });
+      if (!item) return;
+      const citation = `${item.authors}. ${item.title}[EB/OL]. ${item.source}, ${item.year}. ${item.url}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(citation).then(function () {
+          showToast('已复制规范参考文献格式，可直接粘贴至课程报告！');
+        }).catch(function () {
+          showToast('当前环境不支持自动剪贴板，请手动复制链接。');
+        });
+      } else {
+        showToast('已生成引用：' + item.source + ' (' + item.year + ')');
+      }
+    });
 
     renderList();
   }
@@ -394,8 +430,9 @@
 
       resultMount.innerHTML = `
         <div class="risk-result-box ${levelClass}" role="region" aria-live="polite">
-          <div style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
             <span class="tag ${badgeClass}">${badgeText}</span>
+            <button type="button" id="copy-risk-summary-btn" class="btn btn-outline" style="padding:5px 12px;font-size:0.78rem;">复制评估摘要</button>
           </div>
           <h3 style="font-size:1.15rem;font-weight:800;margin-bottom:8px;color:var(--color-text);">${headline}</h3>
           <p class="card-text" style="color:var(--color-text);margin-bottom:12px;">${advice}</p>
@@ -404,6 +441,22 @@
           </p>
         </div>
       `;
+
+      const copyBtn = document.getElementById('copy-risk-summary-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const summaryText = `【主动脉健康风险自测摘要】分级：${badgeText}｜已勾选 ${checkedBoxes.length} 项风险因素｜提示：${headline}（非临床诊断，仅供参考）`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(summaryText).then(function () {
+              showToast('已复制评估摘要，就医沟通时可直接粘贴出示。');
+            }).catch(function () {
+              showToast('请手动复制结果内容。');
+            });
+          } else {
+            showToast('已完成风险评估汇总。');
+          }
+        });
+      }
     });
 
     if (resetBtn) {
